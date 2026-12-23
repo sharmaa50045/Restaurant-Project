@@ -1,0 +1,6 @@
+{
+  "name": "Eateria",
+  "description": "Modern Pan-Asian kitchen offering restaurant-quality dine-in, takeaway, and 30-minute late-night delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

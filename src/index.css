@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Extracted palette from reference screenshot */
+  --color-canvas: #1a1a1a;
+  --color-canvas-deep: #121212;
+  --color-surface: #252525;
+  --color-surface-elevated: #2e2e2e;
+  --color-surface-muted: #3a3a3a;
+  --color-hairline: #3d3d3d;
+  --color-hairline-subtle: rgba(255, 255, 255, 0.09);
+
+  --color-ink: #f5f2f0;
+  --color-ink-secondary: #b5b0ac;
+  --color-ink-muted: #8a8480;
+
+  /* Signature dusty blush rose accent */
+  --color-blush: #efb0b8;
+  --color-blush-hover: #f5c3ca;
+  --color-blush-deep: #695051;
+  --color-blush-arch: #4d3b3c;
+
+  /* Organic herb/lime micro-accent for stars, cart count, and ETA callout */
+  --color-herb: #a9d149;
+  --color-herb-dark: #232a13;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-blush);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature hero rose-taupe wing sweep matching reference color theory */
+.hero-wing-gradient {
+  background:
+    radial-gradient(ellipse 48% 66% at 0% 34%, rgba(145, 108, 109, 0.65) 0%, rgba(26, 26, 26, 0) 74%),
+    radial-gradient(ellipse 48% 66% at 100% 34%, rgba(145, 108, 109, 0.65) 0%, rgba(26, 26, 26, 0) 74%),
+    radial-gradient(ellipse 60% 48% at 50% 60%, rgba(92, 68, 69, 0.38) 0%, rgba(26, 26, 26, 0) 76%),
+    linear-gradient(180deg, #1a1a1a 0%, #261e1f 44%, #1a1a1a 100%);
+}
+
+/* Soft architectural grid accent behind featured sections */
+.subtle-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Smooth gentle ambient glow behind delivery hub */
+.rose-radial-glow {
+  background: radial-gradient(
+    ellipse 55% 50% at 50% 50%,
+    rgba(239, 176, 184, 0.11) 0%,
+    rgba(105, 80, 81, 0.07) 45%,
+    rgba(26, 26, 26, 0) 78%
+  );
+}
+
+/* Smooth marquee ticker & hover-lift animations */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 34s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+  .animate-plate-hover {
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-plate-hover:hover {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+  .animate-quote-fade {
+    animation: quoteFade 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-stage-fade {
+    animation: stageFade 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes quoteFade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageFade {
+  0% {
+    opacity: 0.4;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Rock-steady GPU subpixel slow-glide food reel (zero zoom softening) */
+.reel-slide-active {
+  opacity: 1;
+  transition: opacity 1500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale3d(1.01, 1.01, 1) translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.reel-slide-inactive {
+  opacity: 0;
+  transition: opacity 1500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale3d(1.0, 1.0, 1) translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reel-slide-active {
+    animation: reelSteadyGlide 6800ms linear both;
+  }
+}
+
+@keyframes reelSteadyGlide {
+  0% {
+    transform: scale3d(1.0, 1.0, 1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale3d(1.02, 1.02, 1) translate3d(0, 0, 0);
+  }
+}
